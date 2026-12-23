@@ -11,7 +11,7 @@ public class Student {
     public void setClassSection (String c,String s){
 
         this.cLass = c;
-        this.cLass = s;
+        this.section = s;
         
     }
     public void setNameMobbGAd (String name,String mobileNumber,String bloodGroup,String address){

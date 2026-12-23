@@ -1,9 +1,37 @@
 import java.util.Scanner;
 
+import java.sql.*;
+
+
 
 public class App{
 
     public static void main(String[] args) {
+        
+try {
+ Connection con = DBConnection.getConnection();
+
+    Statement stmt = con.createStatement();
+
+    
+    stmt.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            student_id INT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(100) NOT NULL,
+            class VARCHAR(20),
+            section VARCHAR(10),
+            mobile VARCHAR(15),
+            blood_group VARCHAR(5),
+            address VARCHAR(255)
+        );
+        """);
+    }
+
+    catch (Exception e){
+        System.out.println(e);
+    }
+
+    System.out.println("Student table is ready!");
         
         System.out.println("====================================================");
         System.out.println("      WELCOME TO STUDENT MANAGEMENT SYSTEM          ");
