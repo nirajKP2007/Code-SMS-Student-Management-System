@@ -310,7 +310,7 @@ public class App {
 
                 int count = 0;
 
-                System.out.println("\n========== CLASS REPORT ==========");
+                System.out.println("\n======================= CLASS REPORT =======================");
                 System.out.println("Class   : " + c);
                 System.out.println("Section : " + s);
                 System.out.println("==============================================================");
