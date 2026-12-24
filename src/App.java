@@ -223,7 +223,7 @@ public class App {
         System.out.println("10. View Student Details");
         System.out.println("11. View Class Details");
         System.out.println("12. View Class-Section Details");
-        System.out.println("13. Log Out");
+        System.out.println("13. Exit");
     }
 
     public static void printClassDetails(String c) {
@@ -251,7 +251,7 @@ public class App {
 
                 int count = 0;
 
-                System.out.println("\n========== CLASS REPORT: " + c + " ==========");
+                System.out.println("\n======================== CLASS REPORT: " + c + " =======================================");
 
                 System.out.printf("%-5s %-18s %-10s %-15s %-12s %-25s%n",
                         "ID", "NAME", "SECTION", "MOBILE",
@@ -381,43 +381,17 @@ public class App {
         System.out.println("====================================================");
         System.out.println("      WELCOME TO STUDENT MANAGEMENT SYSTEM          ");
         System.out.println("====================================================");
-        System.out.println("Version 0.05                 *An App By Dev Niraj KP");
-
-        String username = "ItsDev";
-        String password = "ABC";
+        System.out.println("Version 1.0                 *An App By Dev Niraj KP");
 
         Scanner sc = new Scanner(System.in);
+
         boolean applicationRunning = true;
 
         while (applicationRunning) {
 
-            System.out.print("\nPlease enter your username: ");
-            String enteredUsername = sc.nextLine();
+            System.out.println("\nWelcome to the dashboard ");
 
-            System.out.print("Please enter your password: ");
-            String enteredPassword = sc.nextLine();
-
-            if (!enteredUsername.equals(username) || !enteredPassword.equals(password)) {
-
-                System.out.println("Invalid User ID or Password!");
-
-                System.out.print("Enter 1 to retry, or any other number to exit: ");
-
-                int retry = sc.nextInt();
-                sc.nextLine();
-
-                if (retry != 1) {
-                    applicationRunning = false;
-                }
-
-                continue;
-            }
-
-            System.out.println("\nWelcome to the dashboard, " + username + "!");
-
-            boolean loggedIn = true;
-
-            while (loggedIn) {
+            
 
                 showDashboard();
 
@@ -717,17 +691,20 @@ public class App {
                     }
 
                     case 13 -> {
-                        loggedIn = false;
-                        System.out.println("You have been logged out.");
+                        
+                        applicationRunning = false;
+                        
+                        System.out.println("Exitting App.");
                     }
 
                     default -> System.out.println(
                             "Invalid option. Please select an option from 1 to 13.");
-                }
-            }
-        }
+                } // End of switch
+
+        } // End of applicationRunning loop
 
         System.out.println("Thank you for using the Student Management System!");
         sc.close();
-    }
-}
+    } // End of main method
+} // End of App class
+
